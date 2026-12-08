@@ -27,6 +27,8 @@ import ym from "@appigram/react-yandex-metrika";
 import { HelmetProvider } from "react-helmet-async";
 import AppFooter from "./components/ui/AppFooter";
 import DocsPage from "./components/pages/DocsPage";
+import CookiePolicyPage from "./components/pages/CookiePolicyPage";
+import { useCookieConsent } from "./utils/useCookieConsent";
 
 import {
     GlobalOutlined,
@@ -58,9 +60,16 @@ function App() {
     const isMobile = !screens.md;
     const [drawerVisible, setDrawerVisible] = useState(false);
 
+    // Окно cookie consent и согласие на статистические файлы cookie
+    const { analyticsAccepted, openCookiePreferences } = useCookieConsent();
+
     useEffect(() => {
-        ym("hit", location.pathname);
-    }, [location]);
+        // Отправляем данные в Яндекс.Метрику только после согласия
+        // пользователя на статистические файлы cookie.
+        if (analyticsAccepted) {
+            ym("hit", location.pathname);
+        }
+    }, [location, analyticsAccepted]);
 
     // Пункты меню
     const menuItems: MenuProps["items"] = [
@@ -217,10 +226,14 @@ function App() {
                                 element={<ExtensionPage />}
                             />
                             <Route path="/about" element={<AboutPage />} />
+                            <Route
+                                path="/cookies"
+                                element={<CookiePolicyPage />}
+                            />
                         </Routes>
                     </Content>
 
-                    <AppFooter />
+                    <AppFooter onOpenCookieSettings={openCookiePreferences} />
 
                     <FloatButton.BackTop
                         type="primary"
@@ -231,9 +244,11 @@ function App() {
                         }}
                         icon={<VerticalAlignTopOutlined />}
                     ></FloatButton.BackTop>
-                    <YMInitializer
-                        accounts={[Number(import.meta.env.VITE_YM)]}
-                    />
+                    {analyticsAccepted && (
+                        <YMInitializer
+                            accounts={[Number(import.meta.env.VITE_YM)]}
+                        />
+                    )}
                 </Layout>
             </ConfigProvider>
         </HelmetProvider>

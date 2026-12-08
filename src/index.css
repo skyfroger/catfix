@@ -51,3 +51,45 @@ div.ant-bubble.ant-bubble-start {
         max-width: 45vw !important;
     }
 }
+
+/* Окно cookie consent в стиле сайта */
+#cc-main {
+    --cc-font-family: "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, "Helvetica Neue", sans-serif;
+    --cc-font-size: 15px;
+    --cc-modal-border-radius: 16px;
+    --cc-btn-border-radius: 8px;
+    --cc-bg: #ffffff;
+    --cc-primary-color: #2c2c2c;
+    --cc-secondary-color: #4c4c6d;
+    --cc-link-color: #4c4c6d;
+    --cc-btn-primary-bg: #4c4c6d;
+    --cc-btn-primary-color: #ffffff;
+    --cc-btn-primary-border-color: #4c4c6d;
+    --cc-btn-primary-hover-bg: #3b3b55;
+    --cc-btn-primary-hover-color: #ffffff;
+    --cc-btn-primary-hover-border-color: #3b3b55;
+    --cc-btn-secondary-bg: #f5f5f5;
+    --cc-btn-secondary-color: #2c2c2c;
+    --cc-btn-secondary-border-color: #121b33cf;
+    --cc-btn-secondary-hover-bg: #e8e8ec;
+    --cc-btn-secondary-hover-color: #2c2c2c;
+    --cc-btn-secondary-hover-border-color: #121b33cf;
+    --cc-toggle-on-bg: #4c4c6d;
+    --cc-toggle-off-bg: #121b3380;
+    --cc-separator-border-color: #121b3320;
+    --cc-cookie-category-block-bg: #f5f5f5;
+    --cc-cookie-category-block-hover-bg: #ececf2;
+    --cc-cookie-category-block-border: #121b3320;
+    --cc-cookie-category-block-hover-border: #121b3320;
+}
+
+#cc-main .cm,
+#cc-main .pm {
+    box-shadow: 3px 3px 0 #121b33cf;
+}
+
+#cc-main .cm__title,
+#cc-main .pm__title {
+    font-family: Bitter, serif;
+}
